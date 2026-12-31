@@ -1,0 +1,22 @@
+[build]
+command = "mkdir -p dist/static && cp -R static/. dist/static/ && cp static/index.html dist/index.html"
+publish = "dist"
+functions = "netlify/functions"
+
+[build.environment]
+PYTHON_VERSION = "3.12"
+DSB_DB_PATH = "/tmp/governance.db"
+DSB_UPLOAD_DIR = "/tmp/uploads"
+
+[functions]
+included_files = ["app.py", "auth.py", "config.py", "database.py", "pdf_export.py", "routes/*.py"]
+
+[[redirects]]
+from = "/api/*"
+to = "/.netlify/functions/api/:splat"
+status = 200
+
+[[redirects]]
+from = "/uploads/*"
+to = "/.netlify/functions/api/uploads/:splat"
+status = 200
